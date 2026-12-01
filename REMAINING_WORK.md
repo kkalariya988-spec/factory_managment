@@ -59,10 +59,10 @@ Replace static/dummy UI data in each module's `.aspx.cs` code-behind with databa
 - [x] Load, create, update, and schedule CNC jobs in the database
 
 ### Machines & Operations (`Machines/`)
-- [ ] `Machines/Default.aspx.cs` — List machines and live status
-- [ ] `Machines/AddMachine.aspx.cs` — Insert new machine records
-- [ ] `Machines/ProductionMonitoring.aspx.cs` — Track real-time/logged machine output
-- [ ] `Machines/QualityInspection.aspx.cs` — Record pass/fail inspection results
+- [x] `Machines/Default.aspx.cs` — List machines and live status
+- [x] `Machines/AddMachine.aspx.cs` — Insert new machine records
+- [x] `Machines/ProductionMonitoring.aspx.cs` — Track real-time/logged machine output
+- [x] `Machines/QualityInspection.aspx.cs` — Record pass/fail inspection results
 - [ ] `Machines/FinishedGoods.aspx.cs` — Track completed goods inventory
 - [ ] `Machines/DispatchTracking.aspx.cs` — Manage shipment & dispatch records
 
