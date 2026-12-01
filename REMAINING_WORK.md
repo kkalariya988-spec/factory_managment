@@ -53,10 +53,10 @@ This document tracks all remaining backend, database, and integration work for t
 Replace static/dummy UI data in each module's `.aspx.cs` code-behind with database queries (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) and bind results to GridViews/Repeaters/Charts.
 
 ### Dashboard (`Default.aspx.cs`)
-- [ ] Load live KPIs (active machines, production counts, low-stock alerts, recent orders)
+- [x] Load live KPIs (active machines, production counts, low-stock alerts, recent orders)
 
 ### CNC Planning (`CNCPlanning/Default.aspx.cs`)
-- [ ] Load, create, update, and schedule CNC jobs in the database
+- [x] Load, create, update, and schedule CNC jobs in the database
 
 ### Machines & Operations (`Machines/`)
 - [ ] `Machines/Default.aspx.cs` — List machines and live status
