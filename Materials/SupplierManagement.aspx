@@ -1,4 +1,4 @@
-<%@ Page Title="Supplier Management" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeFile="SupplierManagement.aspx.cs" Inherits="factorymanagment.Materials.SupplierManagement" %>
+<%@ Page Title="Supplier Management" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="SupplierManagement.aspx.cs" Inherits="factorymanagment.Materials.SupplierManagement" %>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
     <!-- Header -->
@@ -86,7 +86,7 @@
                 </div>
                 <div>
                     <div class="text-muted fw-semibold mb-1" style="font-size: 0.75rem;">Total Payable</div>
-                    <h5 class="mb-0 fw-bold text-danger">₹18,75,000</h5>
+                    <h5 class="mb-0 fw-bold text-danger">18,75,000</h5>
                     <small class="text-danger" style="font-size: 0.7rem;">Across all<br>supliers</small>
                 </div>
             </div>

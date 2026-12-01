@@ -1,4 +1,4 @@
-<%@ Page Title="Purchase Order" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeFile="PurchaseOrder.aspx.cs" Inherits="factorymanagment.Materials.PurchaseOrder" %>
+<%@ Page Title="Purchase Order" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="PurchaseOrder.aspx.cs" Inherits="factorymanagment.Materials.PurchaseOrder" %>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
     <!-- Header -->
@@ -86,7 +86,7 @@
                 </div>
                 <div>
                     <div class="text-muted fw-semibold mb-1" style="font-size: 0.75rem;">Total value</div>
-                    <h5 class="mb-0 fw-bold text-danger">₹48,76,250</h5>
+                    <h5 class="mb-0 fw-bold text-danger">18,76,250</h5>
                     <small class="text-danger" style="font-size: 0.7rem;">This Year</small>
                 </div>
             </div>

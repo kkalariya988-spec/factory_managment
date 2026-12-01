@@ -1,4 +1,4 @@
-<%@ Page Title="Inventory" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeFile="Inventory.aspx.cs" Inherits="factorymanagment.Materials.Inventory" %>
+<%@ Page Title="Inventory" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Inventory.aspx.cs" Inherits="factorymanagment.Materials.Inventory" %>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
     <!-- Header -->
@@ -86,7 +86,7 @@
                 </div>
                 <div>
                     <div class="text-muted fw-semibold mb-1" style="font-size: 0.75rem;">Total value</div>
-                    <h5 class="mb-0 fw-bold" style="color: #9c27b0;">₹48,76,250</h5>
+                    <h5 class="mb-0 fw-bold" style="color: #9c27b0;">18,76,250</h5>
                     <small style="color: #d694ff; font-size: 0.7rem;">Current stock value</small>
                 </div>
             </div>

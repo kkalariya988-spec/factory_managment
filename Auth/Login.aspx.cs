@@ -1,4 +1,5 @@
 using System;
+using System.Web.Security;
 
 namespace factorymanagment.Auth
 {
@@ -10,8 +11,10 @@ namespace factorymanagment.Auth
 
         protected void btnLogin_Click(object sender, EventArgs e)
         {
-            // Dummy authentication logic
-            Response.Redirect("~/Default.aspx");
+            // Dummy authentication logic: issues the forms-authentication cookie
+            // and returns the user to the page they originally requested
+            // (e.g. the dashboard they were bounced away from).
+            FormsAuthentication.RedirectFromLoginPage(txtEmail.Text.Trim(), chkRemember.Checked);
         }
     }
 }

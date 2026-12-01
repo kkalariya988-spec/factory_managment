@@ -311,28 +311,28 @@
                         <div class="d-flex justify-content-between align-items-center pb-2 border-bottom">
                             <div>
                                 <div class="fw-semibold text-dark" style="font-size: 0.82rem;">High Temperature Detected</div>
-                                <div class="text-muted" style="font-size: 0.75rem;">CNC-02 • 10:24 AM</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">CNC-02 . 10:24 AM</div>
                             </div>
                             <i class="bi bi-chevron-right text-muted" style="font-size: 0.8rem;"></i>
                         </div>
                         <div class="d-flex justify-content-between align-items-center pb-2 border-bottom">
                             <div>
                                 <div class="fw-semibold text-dark" style="font-size: 0.82rem;">Voltage Fluctuation</div>
-                                <div class="text-muted" style="font-size: 0.75rem;">CNC-01 • 09:58 AM</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">CNC-01 . 09:58 AM</div>
                             </div>
                             <i class="bi bi-chevron-right text-muted" style="font-size: 0.8rem;"></i>
                         </div>
                         <div class="d-flex justify-content-between align-items-center pb-2 border-bottom">
                             <div>
                                 <div class="fw-semibold text-dark" style="font-size: 0.82rem;">Low Material Stock</div>
-                                <div class="text-muted" style="font-size: 0.75rem;">— • 09:30 AM</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">- .  09:30 AM</div>
                             </div>
                             <i class="bi bi-chevron-right text-muted" style="font-size: 0.8rem;"></i>
                         </div>
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <div class="fw-semibold text-dark" style="font-size: 0.82rem;">Machine Maintenance Due</div>
-                                <div class="text-muted" style="font-size: 0.75rem;">CNC-03 • 08:45 AM</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">CNC-03 . 08:45 AM</div>
                             </div>
                             <i class="bi bi-chevron-right text-muted" style="font-size: 0.8rem;"></i>
                         </div>

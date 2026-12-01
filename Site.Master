@@ -1,7 +1,6 @@
-<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="factorymanagment.SiteMaster" %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="factorymanagment.SiteMaster" %>
 
 <!DOCTYPE html>
-
 <html lang="en">
 <head runat="server">
     <meta charset="utf-8" />
@@ -12,26 +11,294 @@
         <%: Scripts.Render("~/bundles/modernizr") %>
     </asp:PlaceHolder>
 
+    <!-- Google Fonts & Bootstrap Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Bundles and Fallbacks -->
     <webopt:bundlereference runat="server" path="~/Content/css" />
-    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
-    
-    <!-- Added for Pixel Perfection -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="~/Content/Site.css" rel="stylesheet" type="text/css" runat="server" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" runat="server" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Embedded Critical Sidebar & Menu Bar Styles to Guarantee Instant Styling -->
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
-        .sidebar .nav-link { color: #4b5563; font-weight: 500; padding: 10px 20px; }
-        .sidebar .nav-link:hover, .sidebar .nav-link.active { color: #2563eb; background-color: #eff6ff; border-radius: 6px; margin: 0 10px; }
-        .sidebar .bi { margin-right: 10px; font-size: 1.1rem; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Layout Container */
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Sidebar Styling matching Figma screenshot */
+        .app-sidebar {
+            background-color: #ffffff !important;
+            width: 260px;
+            min-width: 260px;
+            max-width: 260px;
+            min-height: 100vh;
+            border-right: 1px solid #e2e8f0;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        /* Branding */
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 20px 8px;
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 20px;
+        }
+
+        .brand-icon-box {
+            width: 44px;
+            height: 44px;
+            background-color: #ffffff;
+            border: 1.5px solid #2563eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            font-size: 1.35rem;
+            box-shadow: 0 2px 6px rgba(37,99,235,0.15);
+            flex-shrink: 0;
+        }
+
+        .brand-text h5 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        .brand-text small {
+            font-size: 0.75rem;
+            color: #64748b;
+            display: block;
+        }
+
+        /* Reset Navigation Lists completely */
+        .sidebar-nav, .sidebar-submenu {
+            list-style: none !important;
+            list-style-type: none !important;
+            padding-left: 0 !important;
+            margin-left: 0 !important;
+            margin-bottom: 0 !important;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar-nav > li, .sidebar-submenu > li {
+            list-style: none !important;
+            list-style-type: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* Sidebar Nav Links */
+        .sidebar-nav .nav-link-custom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 16px;
+            border-radius: 10px;
+            color: #334155 !important;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none !important;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            transition: all 0.18s ease-in-out;
+            cursor: pointer;
+        }
+
+        .sidebar-nav .nav-link-custom:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+            color: #2563eb !important;
+            transform: translateX(2px);
+        }
+
+        .sidebar-nav .nav-link-custom.active {
+            background-color: #2563eb !important;
+            border-color: #2563eb !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.25) !important;
+        }
+
+        .sidebar-nav .nav-link-custom.active i,
+        .sidebar-nav .nav-link-custom.active span {
+            color: #ffffff !important;
+        }
+
+        .sidebar-nav .nav-link-custom .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-nav .nav-link-custom .nav-left i {
+            font-size: 1.15rem;
+            color: #64748b;
+            transition: color 0.18s ease;
+        }
+
+        .sidebar-nav .nav-link-custom:hover:not(.active) .nav-left i {
+            color: #2563eb;
+        }
+
+        .sidebar-nav .nav-link-custom .nav-arrow {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            transition: transform 0.2s ease, color 0.18s ease;
+        }
+
+        .sidebar-nav .nav-link-custom.active .nav-arrow {
+            color: #ffffff !important;
+        }
+
+        /* Sidebar Submenu */
+        .sidebar-submenu {
+            padding: 6px 0 6px 12px !important;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .sidebar-submenu .sub-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 14px;
+            border-radius: 8px;
+            color: #475569 !important;
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-decoration: none !important;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            transition: all 0.15s ease;
+        }
+
+        .sidebar-submenu .sub-link:hover {
+            background-color: #eff6ff;
+            border-color: #bfdbfe;
+            color: #2563eb !important;
+        }
+
+        .sidebar-submenu .sub-link.active {
+            background-color: #dbeafe !important;
+            border-color: #93c5fd !important;
+            color: #1d4ed8 !important;
+            font-weight: 600;
+        }
+
+        .sidebar-submenu .sub-link .sub-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Headphone Support Box */
+        .sidebar-support {
+            margin-top: auto;
+            padding-top: 24px;
+            text-align: center;
+        }
+
+        .sidebar-support-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #eff6ff;
+            border: 1px solid #dbeafe;
+            color: #2563eb;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-support-btn:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        /* Main Workspace Area */
+        .app-main {
+            flex-grow: 1;
+            min-height: 100vh;
+            padding: 24px 32px;
+            overflow-x: hidden;
+            background-color: #f1f5f9;
+        }
+
+        /* Mobile Drawer Responsive Styles */
+        @media (max-width: 991.98px) {
+            .app-sidebar {
+                position: fixed;
+                top: 0;
+                left: -280px;
+                z-index: 1045;
+                height: 100vh;
+                box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+            }
+            .app-sidebar.show {
+                left: 0;
+            }
+            .app-main {
+                padding: 16px 20px;
+                width: 100%;
+            }
+            .sidebar-backdrop {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(15, 23, 42, 0.4);
+                backdrop-filter: blur(2px);
+                z-index: 1040;
+            }
+            .sidebar-backdrop.show {
+                display: block;
+            }
+        }
     </style>
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
 </head>
 <body>
     <form runat="server">
         <asp:ScriptManager runat="server">
             <Scripts>
-                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
-                <%--Framework Scripts--%>
                 <asp:ScriptReference Name="MsAjaxBundle" />
                 <asp:ScriptReference Name="jquery" />
                 <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
@@ -43,56 +310,243 @@
                 <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
                 <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
                 <asp:ScriptReference Name="WebFormsBundle" />
-                <%--Site Scripts--%>
             </Scripts>
         </asp:ScriptManager>
 
-        <header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
-            <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3" runat="server" href="~/">Factory Monitoring</a>
-            <button class="navbar-toggler position-absolute d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="navbar-nav">
-                <div class="nav-item text-nowrap">
-                    <a class="nav-link px-3" runat="server" href="~/Auth/Login">Sign out</a>
+        <!-- Backdrop for mobile drawer -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleAppSidebar()"></div>
+
+        <div class="app-layout">
+            <!-- Left Sidebar matching Figma Design -->
+            <aside class="app-sidebar" id="appSidebar">
+                <!-- Branding -->
+                <div class="brand-container">
+                    <div class="brand-icon-box">
+                        <i class="bi bi-buildings"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h5 class="mb-0">Factory Monitoring</h5>
+                        <small>Smart Factory system</small>
+                    </div>
                 </div>
-            </div>
-        </header>
 
-        <div class="container-fluid">
-            <div class="row">
-                <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-white sidebar collapse border-end" style="min-height: calc(100vh - 48px);">
-                    <div class="position-sticky pt-4">
-                        <ul class="nav flex-column gap-1">
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/"><i class="bi bi-grid-1x2"></i> Dashboard</a></li>
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/Machines"><i class="bi bi-cpu"></i> Machines</a></li>
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/Materials"><i class="bi bi-box-seam"></i> Materials</a></li>
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/Production"><i class="bi bi-tools"></i> Production</a></li>
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/UserManagement"><i class="bi bi-people"></i> User Management</a></li>
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/CNCPlanning"><i class="bi bi-calendar-check"></i> CNC Planning</a></li>
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/ReportsAnalytics"><i class="bi bi-bar-chart"></i> Reports & Analytics</a></li>
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/Alerts"><i class="bi bi-bell"></i> Alerts</a></li>
-                            <li class="nav-item mt-4"><a class="nav-link" runat="server" href="~/Profile"><i class="bi bi-person"></i> Profile</a></li>
+                <!-- Navigation List -->
+                <ul class="sidebar-nav">
+                    <!-- Dashboard -->
+                    <li class="nav-item">
+                        <a href="<%: ResolveUrl("~/") %>" class="nav-link-custom <%: IsActive("dashboard") ? "active" : "" %>">
+                            <span class="nav-left">
+                                <i class="bi bi-house-door"></i>
+                                <span>Dashboard</span>
+                            </span>
+                            <i class="bi bi-chevron-right nav-arrow"></i>
+                        </a>
+                    </li>
+
+                    <!-- Machines Menu with Submenu -->
+                    <li class="nav-item">
+                        <% 
+                            bool isMachines = IsActive("machines");
+                        %>
+                        <a href="<%: ResolveUrl("~/Machines/Default.aspx") %>" class="nav-link-custom <%: isMachines ? "active" : "" %>">
+                            <span class="nav-left">
+                                <i class="bi bi-cpu"></i>
+                                <span>Machines</span>
+                            </span>
+                            <i class="bi <%: isMachines ? "bi-chevron-down" : "bi-chevron-right" %> nav-arrow" onclick="toggleSubmenu(event, 'machinesSubmenu')"></i>
+                        </a>
+                        <ul class="sidebar-submenu" id="machinesSubmenu" style="<%: isMachines ? "display: flex;" : "display: none;" %>">
+                            <li>
+                                <a href="<%: ResolveUrl("~/Machines/ProductionMonitoring.aspx") %>" class="sub-link <%: IsActive("productionmonitoring") ? "active" : "" %>">
+                                    <span class="sub-left"><i class="bi bi-grid-3x3-gap"></i> Production Monitoring</span>
+                                    <i class="bi bi-chevron-right" style="font-size: 0.75rem;"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="<%: ResolveUrl("~/Machines/QualityInspection.aspx") %>" class="sub-link <%: IsActive("qualityinspection") ? "active" : "" %>">
+                                    <span class="sub-left"><i class="bi bi-patch-check"></i> Quality Inspection</span>
+                                    <i class="bi bi-chevron-right" style="font-size: 0.75rem;"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="<%: ResolveUrl("~/Machines/FinishedGoods.aspx") %>" class="sub-link <%: IsActive("finishedgoods") ? "active" : "" %>">
+                                    <span class="sub-left"><i class="bi bi-box-seam"></i> Finished Goods</span>
+                                    <i class="bi bi-chevron-right" style="font-size: 0.75rem;"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="<%: ResolveUrl("~/Machines/DispatchTracking.aspx") %>" class="sub-link <%: IsActive("dispatchtracking") ? "active" : "" %>">
+                                    <span class="sub-left"><i class="bi bi-truck"></i> Dispatch Tracking</span>
+                                    <i class="bi bi-chevron-right" style="font-size: 0.75rem;"></i>
+                                </a>
+                            </li>
                         </ul>
-                    </div>
-                </nav>
+                    </li>
 
-                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                        <h1 class="h2"><%: Page.Title %></h1>
-                    </div>
-                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
-                    </asp:ContentPlaceHolder>
-                    <hr />
-                    <footer>
-                        <p>&copy; <%: DateTime.Now.Year %> - Factory Monitoring</p>
-                    </footer>
-                </main>
-            </div>
+                    <!-- Materials Menu with Submenu -->
+                    <li class="nav-item">
+                        <% 
+                            bool isMaterials = IsActive("materials");
+                        %>
+                        <a href="<%: ResolveUrl("~/Materials/Default.aspx") %>" class="nav-link-custom <%: isMaterials ? "active" : "" %>">
+                            <span class="nav-left">
+                                <i class="bi bi-box"></i>
+                                <span>Materials</span>
+                            </span>
+                            <i class="bi <%: isMaterials ? "bi-chevron-down" : "bi-chevron-right" %> nav-arrow" onclick="toggleSubmenu(event, 'materialsSubmenu')"></i>
+                        </a>
+                        <ul class="sidebar-submenu" id="materialsSubmenu" style="<%: isMaterials ? "display: flex;" : "display: none;" %>">
+                            <li>
+                                <a href="<%: ResolveUrl("~/Materials/SupplierManagement.aspx") %>" class="sub-link <%: IsActive("suppliermanagement") ? "active" : "" %>">
+                                    <span class="sub-left"><i class="bi bi-person-lines-fill"></i> Supplier Management</span>
+                                    <i class="bi bi-chevron-right" style="font-size: 0.75rem;"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="<%: ResolveUrl("~/Materials/PurchaseOrder.aspx") %>" class="sub-link <%: IsActive("purchaseorder") ? "active" : "" %>">
+                                    <span class="sub-left"><i class="bi bi-bag-check"></i> Purchase order</span>
+                                    <i class="bi bi-chevron-right" style="font-size: 0.75rem;"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="<%: ResolveUrl("~/Materials/Inventory.aspx") %>" class="sub-link <%: IsActive("inventory") ? "active" : "" %>">
+                                    <span class="sub-left"><i class="bi bi-box-seam-fill"></i> Inventory</span>
+                                    <i class="bi bi-chevron-right" style="font-size: 0.75rem;"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Production -->
+                    <li class="nav-item">
+                        <a href="<%: ResolveUrl("~/Production/Default.aspx") %>" class="nav-link-custom <%: IsActive("production") ? "active" : "" %>">
+                            <span class="nav-left">
+                                <i class="bi bi-bar-chart-steps"></i>
+                                <span>Production</span>
+                            </span>
+                            <i class="bi bi-chevron-right nav-arrow"></i>
+                        </a>
+                    </li>
+
+                    <!-- User Management -->
+                    <li class="nav-item">
+                        <a href="<%: ResolveUrl("~/UserManagement/Default.aspx") %>" class="nav-link-custom <%: IsActive("usermanagement") ? "active" : "" %>">
+                            <span class="nav-left">
+                                <i class="bi bi-shield-check"></i>
+                                <span>User Management</span>
+                            </span>
+                            <i class="bi bi-chevron-right nav-arrow"></i>
+                        </a>
+                    </li>
+
+                    <!-- CNC Planning -->
+                    <li class="nav-item">
+                        <a href="<%: ResolveUrl("~/CNCPlanning/Default.aspx") %>" class="nav-link-custom <%: IsActive("cncplanning") ? "active" : "" %>">
+                            <span class="nav-left">
+                                <i class="bi bi-calendar4-range"></i>
+                                <span>CNC Planning</span>
+                            </span>
+                            <i class="bi bi-chevron-right nav-arrow"></i>
+                        </a>
+                    </li>
+
+                    <!-- Reports & Analytics -->
+                    <li class="nav-item">
+                        <a href="<%: ResolveUrl("~/ReportsAnalytics/Default.aspx") %>" class="nav-link-custom <%: IsActive("reportsanalytics") ? "active" : "" %>">
+                            <span class="nav-left">
+                                <i class="bi bi-graph-up"></i>
+                                <span>Reports & Analytics</span>
+                            </span>
+                            <i class="bi bi-chevron-right nav-arrow"></i>
+                        </a>
+                    </li>
+
+                    <!-- Alerts -->
+                    <li class="nav-item">
+                        <a href="<%: ResolveUrl("~/Alerts/Default.aspx") %>" class="nav-link-custom <%: IsActive("alerts") ? "active" : "" %>">
+                            <span class="nav-left">
+                                <i class="bi bi-bell"></i>
+                                <span>Alerts</span>
+                            </span>
+                            <i class="bi bi-chevron-right nav-arrow"></i>
+                        </a>
+                    </li>
+
+                    <!-- Profile -->
+                    <li class="nav-item">
+                        <a href="<%: ResolveUrl("~/Profile/Default.aspx") %>" class="nav-link-custom <%: IsActive("profile") ? "active" : "" %>">
+                            <span class="nav-left">
+                                <i class="bi bi-person-circle"></i>
+                                <span>Profile</span>
+                            </span>
+                            <i class="bi bi-chevron-right nav-arrow"></i>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Support + Logout icons at bottom matching Figma design -->
+                <div class="sidebar-support">
+                    <a href="javascript:void(0)" class="sidebar-support-btn" title="Contact Support">
+                        <i class="bi bi-headphones"></i>
+                    </a>
+                    <a href="~/Auth/Logout.aspx" runat="server" class="sidebar-support-btn ms-2" title="Logout">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="app-main">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </main>
         </div>
     </form>
-    <asp:PlaceHolder runat="server">
-        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
-    </asp:PlaceHolder>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Toggle submenu open / close
+        function toggleSubmenu(e, menuId) {
+            e.preventDefault();
+            e.stopPropagation();
+            var menu = document.getElementById(menuId);
+            if (menu) {
+                var isHidden = menu.style.display === 'none' || menu.style.display === '';
+                menu.style.display = isHidden ? 'flex' : 'none';
+                var icon = e.target;
+                if (icon) {
+                    if (isHidden) {
+                        icon.classList.remove('bi-chevron-right');
+                        icon.classList.add('bi-chevron-down');
+                    } else {
+                        icon.classList.remove('bi-chevron-down');
+                        icon.classList.add('bi-chevron-right');
+                    }
+                }
+            }
+        }
+
+        // Toggle sidebar on mobile devices
+        function toggleAppSidebar() {
+            var sidebar = document.getElementById('appSidebar');
+            var backdrop = document.getElementById('sidebarBackdrop');
+            if (sidebar) sidebar.classList.toggle('show');
+            if (backdrop) backdrop.classList.toggle('show');
+        }
+
+        // Bind hamburger buttons across all pages
+        document.addEventListener('DOMContentLoaded', function () {
+            var buttons = document.querySelectorAll('.d-md-none, [data-sidebar-toggle], .btn-toggle-sidebar');
+            buttons.forEach(function (btn) {
+                if (btn.querySelector('.bi-list') || btn.classList.contains('bi-list')) {
+                    btn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        toggleAppSidebar();
+                    });
+                }
+            });
+        });
+    </script>
 </body>
 </html>

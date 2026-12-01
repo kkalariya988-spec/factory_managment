@@ -59,7 +59,7 @@
                 </div>
                 <div>
                     <div class="text-muted fw-semibold mb-1" style="font-size: 0.75rem;">Total output value</div>
-                    <h3 class="mb-0 fw-bold" style="color: #9333ea;">₹45.6 Lakh</h3>
+                    <h3 class="mb-0 fw-bold" style="color: #9333ea;">45,6000</h3>
                     <small class="text-muted" style="font-size: 0.75rem;">15.8 % of total</small>
                 </div>
             </div>

@@ -4,7 +4,7 @@
 <head runat="server">
     <meta charset="utf-8" />
     <title>Success - Factory Monitoring</title>
-    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body, html { height: 100%; background-color: #f8f9fa; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -35,6 +35,12 @@ namespace factorymanagment
             // ready for production, use the build tool at https://modernizr.com to pick only the tests you need
             bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(
                             "~/Scripts/modernizr-*"));
+
+            // Register standard CSS bundles without minification crashing on modern CSS3/variables
+            var cssBundle = new StyleBundle("~/Content/css");
+            cssBundle.Transforms.Clear();
+            cssBundle.Include("~/Content/bootstrap.css", "~/Content/Site.css");
+            bundles.Add(cssBundle);
         }
 
         public static void RegisterJQueryScriptManager()

@@ -43,7 +43,7 @@
                 </div>
             </div>
             <div>
-                <button type="button" class="btn btn-primary px-4 py-2 rounded-3 fw-semibold shadow-sm d-flex align-items-center gap-2" style="background-color: #2563eb; border-color: #2563eb; font-size: 0.85rem;">
+                <button type="button" id="editProfileBtn" class="btn btn-primary px-4 py-2 rounded-3 fw-semibold shadow-sm d-flex align-items-center gap-2" style="background-color: #2563eb; border-color: #2563eb; font-size: 0.85rem;">
                     <i class="bi bi-pencil-square"></i> Edit Profile
                 </button>
             </div>
@@ -62,20 +62,20 @@
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label text-muted" style="font-size: 0.8rem;">Full Name</label>
-                        <input type="text" class="form-control" value="Admin" style="font-size: 0.85rem;" />
+                        <input type="text" class="form-control profile-editable" value="Admin" readonly style="font-size: 0.85rem;" />
                     </div>
                     <div class="col-md-6">
                         <label class="form-label text-muted" style="font-size: 0.8rem;">Username</label>
-                        <input type="text" class="form-control" value="admin" style="font-size: 0.85rem;" />
+                        <input type="text" class="form-control profile-editable" value="admin" readonly style="font-size: 0.85rem;" />
                     </div>
 
                     <div class="col-md-6">
                         <label class="form-label text-muted" style="font-size: 0.8rem;">Email Address</label>
-                        <input type="email" class="form-control" value="admin@factorymonitoring.com" style="font-size: 0.85rem;" />
+                        <input type="email" class="form-control profile-editable" value="admin@factorymonitoring.com" readonly style="font-size: 0.85rem;" />
                     </div>
                     <div class="col-md-6">
                         <label class="form-label text-muted" style="font-size: 0.8rem;">Phone Number</label>
-                        <input type="text" class="form-control" value="+91 98765 43210" style="font-size: 0.85rem;" />
+                        <input type="text" class="form-control profile-editable" value="+91 98765 43210" readonly style="font-size: 0.85rem;" />
                     </div>
 
                     <div class="col-md-6">
@@ -84,7 +84,7 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label text-muted" style="font-size: 0.8rem;">Department</label>
-                        <input type="text" class="form-control" value="Operations" style="font-size: 0.85rem;" />
+                        <input type="text" class="form-control profile-editable" value="Operations" readonly style="font-size: 0.85rem;" />
                     </div>
 
                     <div class="col-md-6">
@@ -190,4 +190,29 @@
         <span class="fw-semibold" style="font-size: 0.9rem;">Profile settings saved securely</span>
         <small class="opacity-75" style="font-size: 0.78rem;">Last updated: Today</small>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var editBtn = document.getElementById('editProfileBtn');
+            if (!editBtn) return;
+            var fields = document.querySelectorAll('.profile-editable');
+            var editing = false;
+
+            editBtn.addEventListener('click', function () {
+                if (!editing) {
+                    fields.forEach(function (field) { field.removeAttribute('readonly'); });
+                    if (fields.length) fields[0].focus();
+                    editBtn.innerHTML = '<i class="bi bi-save"></i> Save Changes';
+                    editing = true;
+                } else {
+                    fields.forEach(function (field) { field.setAttribute('readonly', 'readonly'); });
+                    editBtn.innerHTML = '<i class="bi bi-pencil-square"></i> Edit Profile';
+                    editing = false;
+                    if (window.bootstrap && window.bootstrap.Modal) {
+                    } 
+                    alert('Profile updated successfully.');
+                }
+            });
+        });
+    </script>
 </asp:Content>
