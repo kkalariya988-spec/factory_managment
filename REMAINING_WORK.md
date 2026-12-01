@@ -12,7 +12,7 @@ This document tracks all remaining backend, database, and integration work for t
 
 **Checklist:**
 - [x] Configure SQL Server connection string in `Web.config`
-- [ ] Execute `Database_Setup.sql` and verify all tables
+- [x] Execute `Database_Setup.sql` and verify all tables
 - [x] Create shared `DbHelper` class for parameterized SQL queries
 
 ---
@@ -33,7 +33,7 @@ This document tracks all remaining backend, database, and integration work for t
 - [x] Implement OTP generation & email sending in `Auth/ForgotPassword.aspx.cs`
 - [x] Implement OTP validation & expiry check in `Auth/OtpVerification.aspx.cs`
 - [x] Implement password update in `Auth/ResetPassword.aspx.cs`
-- [ ] Verify session/cookie cleanup in `Auth/Logout.aspx.cs`
+- [x] Verify session/cookie cleanup in `Auth/Logout.aspx.cs`
 
 ---
 
@@ -43,8 +43,8 @@ This document tracks all remaining backend, database, and integration work for t
 - **Profile (`Profile/Default.aspx` + code-behind)**: Load logged-in user details, allow updating profile info, changing password, and saving notification preferences to the database.
 
 **Checklist:**
-- [ ] Wire `UserManagement/Default.aspx.cs` to database (list, add, edit, role, status)
-- [ ] Add `Profile/Default.aspx.cs` to load/save user profile, password change, and preferences
+- [x] Wire `UserManagement/Default.aspx.cs` to database (list, add, edit, role, status)
+- [x] Add `Profile/Default.aspx.cs` to load/save user profile, password change, and preferences
 
 ---
 
