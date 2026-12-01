@@ -121,23 +121,12 @@
                 </div>
 
                 <!-- Password Item -->
-                <div class="p-3 bg-light rounded-3 mb-3 d-flex justify-content-between align-items-center">
+                <div class="p-3 bg-light rounded-3 mb-0 d-flex justify-content-between align-items-center">
                     <div>
                         <div class="fw-semibold text-dark" style="font-size: 0.82rem;">Password</div>
                         <small class="text-muted" style="font-size: 0.72rem;">Last changed 30 days ago</small>
                     </div>
                     <a href="#" class="text-primary text-decoration-none fw-semibold" style="font-size: 0.82rem;">Change</a>
-                </div>
-
-                <!-- 2FA Toggle Item -->
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <div class="fw-semibold text-dark" style="font-size: 0.82rem;">Two-Factor Authentication</div>
-                        <small class="text-muted" style="font-size: 0.72rem;">Extra security is enabled</small>
-                    </div>
-                    <div class="form-check form-switch mb-0">
-                        <input class="form-check-input" type="checkbox" role="switch" id="switch2fa" checked style="width: 2.2em; height: 1.2em;" />
-                    </div>
                 </div>
             </div>
 
