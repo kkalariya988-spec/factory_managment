@@ -67,11 +67,11 @@ Replace static/dummy UI data in each module's `.aspx.cs` code-behind with databa
 - [x] `Machines/DispatchTracking.aspx.cs` — Manage shipment & dispatch records
 
 ### Materials & Inventory (`Materials/`)
-- [ ] `Materials/Default.aspx.cs` — Materials overview
-- [ ] `Materials/Add.aspx.cs` — Add new raw materials
-- [ ] `Materials/Inventory.aspx.cs` — Stock levels & low-stock thresholds
-- [ ] `Materials/PurchaseOrder.aspx.cs` — Create and track purchase orders
-- [ ] `Materials/SupplierManagement.aspx.cs` — Manage supplier directory
+- [x] `Materials/Default.aspx.cs` — Materials overview
+- [x] `Materials/Add.aspx.cs` — Add new raw materials
+- [x] `Materials/Inventory.aspx.cs` — Stock levels & low-stock thresholds
+- [x] `Materials/PurchaseOrder.aspx.cs` — Create and track purchase orders
+- [x] `Materials/SupplierManagement.aspx.cs` — Manage supplier directory
 
 ### Production (`Production/Default.aspx.cs`)
 - [ ] Manage production batches, targets, and completion status
