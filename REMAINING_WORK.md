@@ -74,11 +74,11 @@ Replace static/dummy UI data in each module's `.aspx.cs` code-behind with databa
 - [x] `Materials/SupplierManagement.aspx.cs` — Manage supplier directory
 
 ### Production (`Production/Default.aspx.cs`)
-- [ ] Manage production batches, targets, and completion status
+- [x] Manage production batches, targets, and completion status
 
 ### Alerts & Reports (`Alerts/`, `ReportsAnalytics/`)
-- [ ] Wire `Alerts/` to trigger/display real system alerts (low stock, machine downtime, QA failures)
-- [ ] Wire `ReportsAnalytics/` to aggregate real database metrics for reports and charts
+- [x] Wire `Alerts/` to trigger/display real system alerts (low stock, machine downtime, QA failures)
+- [x] Wire `ReportsAnalytics/` to aggregate real database metrics for reports and charts
 
 ---
 
