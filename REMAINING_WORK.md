@@ -63,8 +63,8 @@ Replace static/dummy UI data in each module's `.aspx.cs` code-behind with databa
 - [x] `Machines/AddMachine.aspx.cs` — Insert new machine records
 - [x] `Machines/ProductionMonitoring.aspx.cs` — Track real-time/logged machine output
 - [x] `Machines/QualityInspection.aspx.cs` — Record pass/fail inspection results
-- [ ] `Machines/FinishedGoods.aspx.cs` — Track completed goods inventory
-- [ ] `Machines/DispatchTracking.aspx.cs` — Manage shipment & dispatch records
+- [x] `Machines/FinishedGoods.aspx.cs` — Track completed goods inventory
+- [x] `Machines/DispatchTracking.aspx.cs` — Manage shipment & dispatch records
 
 ### Materials & Inventory (`Materials/`)
 - [ ] `Materials/Default.aspx.cs` — Materials overview
